@@ -965,9 +965,8 @@ body {
     left: 2.9%;
     right: 2.9%;
 
-    bottom: 5.2%;
-
-    height: 58.5%;
+    bottom: 12%;
+    height: 51.7%;
 
     display: grid;
 
@@ -1503,4 +1502,91 @@ body {
 .quick-navigation a:hover {
     color: var(--quick-nav-hover);
     text-decoration: underline;
+}
+
+
+/* PROJECT IMAGE HOVER EFFECT */
+
+@media (hover: hover) {
+    .project-page .image-box {
+        opacity: 1;
+        position: relative;
+        z-index: 1;
+        transition: opacity 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .project-page:has(.image-box:hover) .image-box:not(:hover) {
+        opacity: 0.25;
+    }
+
+    .project-page .image-box:hover {
+        opacity: 1;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+        z-index: 2;
+    }
+}
+
+
+
+/* COSTA-STYLE PROJECT PAGES - SPACE FOR NAVIGATION */
+
+@media (min-width: 769px) {
+    .costa-page .costa-images {
+        height: 85%;
+    }
+}
+
+@media (min-width: 769px) {
+    .zootopia-page .zootopia-images {
+        bottom: 12%;
+        height: 56%;
+    }
+}
+
+
+/* TABLE OF CONTENTS - IMAGE PREVIEWS */
+
+.category-preview {
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 12px);
+
+    transform: translate(-50%, 8px);
+
+    width: 390px;
+    height: 155px;
+
+    display: flex;
+    gap: 8px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: 0.3s ease;
+
+    z-index: 30;
+    pointer-events: none;
+}
+
+.category-preview img {
+    width: calc(33.33% - 6px);
+    height: 100%;
+
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.category-button:hover .category-preview {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translate(-50%, 0);
+}
+
+/* PREVIEWS ABOVE THE BOTTOM BUTTONS */
+
+.models-button .category-preview,
+.miscellaneous-button .category-preview {
+    top: auto;
+    bottom: calc(100% + 12px);
 }
